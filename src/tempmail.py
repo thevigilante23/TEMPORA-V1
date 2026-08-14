@@ -1,6 +1,6 @@
 import string
 import random
-
+import re
 
 
 from colorama import Fore
@@ -26,6 +26,11 @@ def read_message(token, message_id):
     return response.json()
 
 
+
+def extractotp(text):
+    match = re.search(r"\b\d{6}\b",text)
+    if match:
+        print("OTP FOUND: ",match.group())
 
 
 
@@ -193,6 +198,7 @@ def tempmail():
                     sender = message["from"]["address"]
                     subject = message.get("subject") or "(No Subject)"
                     body = message.get("text") or "(No text content)"
+                    extractotp(body)
 
                     print()
                     print(
